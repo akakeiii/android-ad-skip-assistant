@@ -24,12 +24,26 @@
 - Compile SDK：36
 - Target SDK：35
 - Version：1.0.0
+- Gradle：9.6.1
+- Android Gradle Plugin：9.3.1
 
 ## 构建说明
 
-本仓库目前包含应用源码和主要 Gradle 配置。Gradle Wrapper 启动脚本及二进制 Wrapper JAR 尚未由本次聊天内容提供，因此当前仓库还不能保证通过 `./gradlew` 直接构建。
+仓库已包含 Gradle Wrapper 文件（`gradlew`、`gradlew.bat` 和 `gradle/wrapper/gradle-wrapper.jar`）。
 
-请使用与 Android Gradle Plugin 配套的 Gradle 版本，并在 Android SDK 中安装所需的 Android SDK Platform 36。构建前请先核对本机 Android Gradle Plugin 与 Gradle 版本兼容性。
+在已安装 Android SDK Platform 36 的环境中，可运行：
+
+```bash
+./gradlew assembleDebug
+```
+
+Windows 环境可运行：
+
+```bat
+gradlew.bat assembleDebug
+```
+
+首次构建时，Gradle 需要联网下载所需的 Gradle 插件和依赖。当前仅补齐了 Wrapper 文件，尚未在本次操作中验证整个 Android 项目能否成功编译。
 
 ## 许可证
 
