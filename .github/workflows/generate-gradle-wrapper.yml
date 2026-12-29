@@ -1,0 +1,50 @@
+name: Generate Gradle Wrapper 9.6.1
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/generate-gradle-wrapper.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  generate-wrapper:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install Gradle 9.6.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.6.1"
+
+      - name: Generate official Wrapper files
+        shell: bash
+        run: |
+          tmp="$(mktemp -d)"
+          cd "$tmp"
+          printf "rootProject.name = 'wrapper-bootstrap'\\n" > settings.gradle
+          gradle wrapper --gradle-version 9.6.1 --distribution-type bin
+          cp gradlew "$GITHUB_WORKSPACE/gradlew"
+          cp gradlew.bat "$GITHUB_WORKSPACE/gradlew.bat"
+          cp gradle/wrapper/gradle-wrapper.jar "$GITHUB_WORKSPACE/gradle/wrapper/gradle-wrapper.jar"
+          chmod +x "$GITHUB_WORKSPACE/gradlew"
+
+      - name: Commit Wrapper files
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gradlew gradlew.bat gradle/wrapper/gradle-wrapper.jar
+          git commit -m "Add Gradle Wrapper 9.6.1"
+          git push
