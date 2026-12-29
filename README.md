@@ -48,3 +48,8 @@ gradlew.bat assembleDebug
 ## 许可证
 
 本项目采用 MIT License，详见 [LICENSE](LICENSE)。
+
+
+## 自动构建
+
+每次向 `main` 分支推送提交时，GitHub Actions 会尝试构建 Debug APK，并将构建产物保存为 `adskip-assistant-debug-apk` 工作流附件（保留 14 天）。
